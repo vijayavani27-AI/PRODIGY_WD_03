@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberGrid | Tic-Tac-Toe Showdown</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Cyberpunk background particles -->
+  <div class="cyber-bg">
+    <div class="grid-overlay"></div>
+    <div class="glow-orb orb-x"></div>
+    <div class="glow-orb orb-o"></div>
+  </div>
+
+  <div class="game-container">
+    <!-- Game Top Header Controls -->
+    <header class="game-header">
+      <div class="game-title">
+        <i class="fa-solid fa-gamepad logo-icon"></i>
+        <span>CYBERGRID</span>
+      </div>
+      <!-- Audio & Reset controls -->
+      <div class="header-actions">
+        <button class="action-btn" id="audio-toggle" title="Toggle Sound FX">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+        <button class="action-btn" id="btn-reset-scores" title="Reset Scoreboard">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Game Settings / Mode Selector -->
+    <section class="settings-panel">
+      <div class="mode-select">
+        <button class="mode-btn active" data-mode="pvp">
+          <i class="fa-solid fa-users"></i> Local PvP
+        </button>
+        <button class="mode-btn" data-mode="ai">
+          <i class="fa-solid fa-robot"></i> VS Neural AI
+        </button>
+      </div>
+      <!-- AI Difficulty Toggle, visible only when AI mode is active -->
+      <div class="difficulty-select hidden" id="ai-difficulty-container">
+        <span class="label-text">Difficulty:</span>
+        <button class="diff-btn active" data-diff="easy">Easy</button>
+        <button class="diff-btn" data-diff="unbeatable">Unbeatable</button>
+      </div>
+    </section>
+
+    <!-- Scoreboard Panel -->
+    <section class="scoreboard">
+      <div class="score-card player-x-card active-turn">
+        <span class="score-label" id="p1-label">Player X</span>
+        <span class="score-value" id="score-p1">0</span>
+        <div class="turn-indicator">X's Turn</div>
+      </div>
+      <div class="score-card tie-card">
+        <span class="score-label">Ties</span>
+        <span class="score-value" id="score-ties">0</span>
+        <div class="turn-indicator">&nbsp;</div>
+      </div>
+      <div class="score-card player-o-card">
+        <span class="score-label" id="p2-label">Player O</span>
+        <span class="score-value" id="score-p2">0</span>
+        <div class="turn-indicator">O's Turn</div>
+      </div>
+    </section>
+
+    <!-- Interactive Tic-Tac-Toe Grid -->
+    <main class="grid-board-wrapper">
+      <div class="grid-board" id="board">
+        <!-- SVG lines to draw clean overlay for strikes -->
+        <svg class="strike-svg" id="strike-svg">
+          <line class="strike-line" id="strike-line" x1="0" y1="0" x2="0" y2="0" />
+        </svg>
+
+        <!-- 3x3 Cells -->
+        <div class="grid-cell" data-index="0"></div>
+        <div class="grid-cell" data-index="1"></div>
+        <div class="grid-cell" data-index="2"></div>
+        <div class="grid-cell" data-index="3"></div>
+        <div class="grid-cell" data-index="4"></div>
+        <div class="grid-cell" data-index="5"></div>
+        <div class="grid-cell" data-index="6"></div>
+        <div class="grid-cell" data-index="7"></div>
+        <div class="grid-cell" data-index="8"></div>
+      </div>
+    </main>
+
+    <!-- Under-grid Reset Controls -->
+    <footer class="game-footer">
+      <button class="btn-primary" id="btn-reset-board">
+        <i class="fa-solid fa-arrows-rotate"></i> Clear Board
+      </button>
+    </footer>
+  </div>
+
+  <!-- End Game Dialogue Popup Overlay Modal -->
+  <div class="modal-overlay hidden" id="result-modal">
+    <div class="modal-card">
+      <div class="modal-banner" id="modal-banner-icon">
+        <i class="fa-solid fa-trophy winner-icon"></i>
+      </div>
+      <h2 class="modal-title" id="modal-result-title">Player X Wins!</h2>
+      <p class="modal-subtitle" id="modal-result-subtitle">Epic victory in the grid system.</p>
+      <div class="modal-actions">
+        <button class="btn-primary w-full" id="btn-play-again">
+          Play Again <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
