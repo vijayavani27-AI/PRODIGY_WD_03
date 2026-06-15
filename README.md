@@ -36,3 +36,7 @@ Vijayavani K
 ### Internship
 
 Prodigy InfoTech - Web Development Internship
+
+## Output Screenshot
+
+![Output](Screenshot%202026-06-15%20185758.png)
